@@ -1,10 +1,9 @@
 # @kama/sodium — roadmap
 
 **The order of work for this repo, and what it is waiting on from the compiler.** Read this first, then
-`AGENTS.md` § *This package*. The compiler lives at `../cstar`; a development build is
-`../cstar/out/<os>-<arch>/kama` (`../cstar/out/Darwin-arm64/kama` on this machine), and `tools/test.sh`
-takes it as `KAMA=<path>`. Check `kama --version` before assuming any row below — every row names the
-compiler version it needs.
+`AGENTS.md` § *This package*. A development build of the compiler is a kama checkout's
+`out/<os>-<arch>/kama`, and `tools/test.sh` takes it as `KAMA=<path>`. Check `kama --version` before
+assuming any row below — every row names the compiler version it needs.
 
 ## Where this is (2026-10-03)
 
@@ -57,11 +56,11 @@ kama `0.9.204`…`0.9.208` shipped four things this package asked for while it w
 13. **`publish.exclude` keeps the repository out of the package** — the agent files, CI, `tools/` and
     `docs/` — since kama 0.9.452 publishes exactly the files git tracks. The key is new in 0.9.453 and an
     older compiler refuses it (measured: 0.9.440 says `unknown key \`publish\``), so every manifest here
-    declares `>=0.9.457`, the first release carrying it — the rule in `../cstar/docs/packages.md`
+    declares `>=0.9.457`, the first release carrying it — the rule in kama's `docs/packages.md`
     § *What compiler a package needs*: a package that starts using a manifest key raises its floor to the
     release that introduced it.
-14. **Published**: `@kama/sodium@0.5.0` through `../kama-registry` (`./ops publish`), the first package
-    on the official registry.
+14. **Published**: `@kama/sodium@0.5.0` through the `kama-registry` repository (`./ops publish`), the
+    first package on the official registry.
 
 ## DONE — the 0.4.0 arc
 
@@ -108,7 +107,7 @@ hosted registry — closed with 0.5.0 on `registry.kama-lang.org`.
   0.9.208: a *non-const* `ref` parameter refuses a temporary — *"its mutation would be lost; bind it to a
   local first"* — which is correct, since the mutation would go nowhere. A **`const ref` takes a temporary
   fine.** Row 2's `const ref` parameters plus a by-value `publicKey()` removed every place it bit. Nothing
-  to raise in `../cstar`.
+  to raise in kama.
 - ~~Keys must go by `ref` because there is no const raw pointer.~~ Shipped in 0.9.204/0.9.205.
 - ~~Two files of one module cannot both declare a private helper.~~ Shipped in 0.9.207.
 - ~~Every `View<uint8>` parameter must be mutable.~~ Shipped in 0.9.213/0.9.214.
@@ -133,9 +132,9 @@ emitting prototypes it deliberately does not emit.
 
 `kama publish` ships the files git tracks, as committed, minus `publish.exclude`; commit first, and read
 `kama publish kama.json --dry-run` before a real one — a version is permanent. The official registry is
-published through `../kama-registry`: `./ops publish ../kama-sodium/kama.json` runs `kama check`, publishes
-into its `registry/` tree, runs the registry's own checks (integrity, write-once, `@kama/*` only,
-secret-shaped names) and commits; the push deploys it. What is still host-side, in `../cstar`:
+published through the `kama-registry` repository: `./ops publish <this repo>/kama.json` runs `kama check`,
+publishes into its `registry/` tree, runs the registry's own checks (integrity, write-once, `@kama/*` only,
+secret-shaped names) and commits; the push deploys it. What is still host-side, in kama:
 
 - **The trust model, in two steps and already decided** (KR-27, following where Go, PyPI, npm and
   crates.io landed rather than per-developer PGP): first an **allowed-signers set** — real `ssh-keygen -Y
@@ -165,5 +164,5 @@ generalises still belongs upstream, in language a package that is not a libsodiu
   have passed. It is the template the next kama package copies. A `windows-x64` release exists too; this
   package has not been built on Windows, so the matrix does not claim it.
 - **`tools/test-wasm.sh` on the public release.** Its default `KAMA` is still the peer dev build
-  (`/host/cstar/out/Linux-aarch64/kama`); its own header says the honest default, once kama is public,
+  (`/host/kama/out/Linux-aarch64/kama`); its own header says the honest default, once kama is public,
   is installing a release in the container. That condition has been met.

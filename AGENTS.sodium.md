@@ -18,8 +18,8 @@ What is true here and nowhere else, learned building it (the first external kama
 - **Publishing ships what git tracks, as committed, minus `publish.exclude`** in `kama.json` (the agent
   files, CI, `tools/`, `docs/`). Commit first — publish refuses a dirty tree — and read
   `kama publish kama.json --dry-run` before a real one: a version is permanent. The official registry
-  is `registry.kama-lang.org`, published through `../kama-registry` (`./ops publish
-  ../kama-sodium/kama.json`, which checks the package first, then `git push` there to deploy the index);
+  is `registry.kama-lang.org`, published through the `kama-registry` repository (`./ops publish
+  <this repo>/kama.json`, which checks the package first, then `git push` there to deploy the index);
   a consumer needs no registry config. A release ends with an annotated `vX.Y.Z` tag on the published
   commit, pushed — a git dependency's `"version"` range resolves tags, so an untagged release is
   invisible to it. `description`, `repository` and `keywords` in `kama.json` are copied into each

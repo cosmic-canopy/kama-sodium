@@ -4,10 +4,10 @@ Found while making the first external kama package production-ready. Each one is
 smallest program that shows it, and each was **run** on the version named — none is inferred from
 reading the spec.
 
-**Current compiler:** `kama 0.9.523`, the latest release; the dev build at `../cstar/out/<os>-<arch>/kama`
-is the same version (`+gf8212db3`). `tools/test.sh` is green on the release; `tools/test-wasm.sh` on the
-dev build. Nothing this package filed is open, so the 0.9.452–0.9.523 fixes had nothing here to close; the
-`KPG-*` series in the compiler's log is `../kama-postgres`'s.
+**Current compiler:** `kama 0.9.523`, the latest release; the dev build (a kama checkout's
+`out/<os>-<arch>/kama`) is the same version (`+gf8212db3`). `tools/test.sh` is green on the release;
+`tools/test-wasm.sh` on the dev build. Nothing this package filed is open, so the 0.9.452–0.9.523 fixes
+had nothing here to close; the `KPG-*` series in the compiler's log is `@kama/postgres`'s.
 **Reporter:** the `@kama/sodium` repo — every item is something this package hit naturally while
 trying to write the code the obvious way, not something contrived to break the compiler.
 
@@ -29,7 +29,7 @@ them, under the same claim guard `SPEC.md` has, so a new one without a fixture f
 Confirmed here on `0.9.451`: `kama agents install --force` writes none of the three, and the warning
 that `AGENTS.sodium.md` carried against them is gone. The original report follows.
 
-`kama agents install` writes `AGENTS.md` from the copy embedded in the binary (`agents/` in the cstar
+`kama agents install` writes `AGENTS.md` from the copy embedded in the binary (`agents/` in the kama
 tree). On `0.9.233` that file still carries **three claims that the compiler stopped honouring up to
 thirty versions ago**, and one of them is the specific misconception that cost this package a whole
 release cycle. It is the worst kind of stale doc: it is *generated*, so it reinstalls itself into every

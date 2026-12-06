@@ -10,7 +10,7 @@
 #   CONTAINER  the image with emcc + node          (default: localhost/kama-dev:latest)
 #   HOSTDIR    the directory bind-mounted at /host (default: the parent of this repository)
 #   KAMA       the LINUX kama binary, as a path INSIDE the container
-#              (default: /host/cstar/out/Linux-aarch64/kama — a peer checkout's dev build)
+#              (default: /host/kama/out/Linux-aarch64/kama — a peer checkout's dev build)
 #
 # The default KAMA is a development build of the compiler sitting next to this repo. Once kama has a
 # public release, the honest default becomes installing it in the container instead; see
@@ -21,7 +21,7 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 HOSTDIR=${HOSTDIR:-$(dirname -- "$ROOT")}
 REPO=$(basename -- "$ROOT")
 CONTAINER=${CONTAINER:-localhost/kama-dev:latest}
-KAMA=${KAMA:-/host/cstar/out/Linux-aarch64/kama}
+KAMA=${KAMA:-/host/kama/out/Linux-aarch64/kama}
 
 command -v podman >/dev/null 2>&1 || { echo "test-wasm.sh: podman not found" >&2; exit 1; }
 
