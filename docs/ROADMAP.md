@@ -5,15 +5,13 @@
 `out/<os>-<arch>/kama`, and `tools/test.sh` takes it as `KAMA=<path>`. Check `kama --version` before
 assuming any row below — every row names the compiler version it needs.
 
-## Where this is (2026-10-03)
+## Where this is (2026-12-06)
 
-`0.6.0` is **on the official registry** (`registry.kama-lang.org` — a consumer writes
-`"@kama/sodium": { "version": "^0.6.0" }` and nothing else), and it is the first version that says what it
-is there: `description`, `repository` and `keywords`, in its index entry and in the catalog that
-`kama pkg search` and the registry's pages read. The library is the same as `0.5.0`. The declared floor is
-`>=0.9.523` — raised for the manifest's keys, which an older compiler refuses, not for the source, which
-has not changed since 0.4.0 and still builds on 0.9.227 (rows 13, 16). Built and tested on kama
-**0.9.523**, the latest release (native; wasm on the same-version dev build), and published with it.
+`0.7.0` is **on the official registry** (`registry.kama-lang.org` — a consumer writes
+`"@kama/sodium": { "version": "^0.7.0" }` and nothing else). The library is the same as `0.5.0`; its
+source has not changed since 0.4.0. The declared floor is `>=0.9.1073`, the latest release: on Linux
+0.9.523 cannot compile the package, and the tests and the example follow 0.9.1073's rules (rows 18, 19).
+Built and tested on kama **0.9.1073**, natively on macOS and Linux and on wasm, and published with it.
 Six modules, libsodium 1.0.20 vendored, every primitive proven against libsodium's own vectors.
 
 **Nothing is blocked, and no gap is open.** Every gap this package filed has been fixed upstream — the
@@ -31,6 +29,15 @@ kama `0.9.204`…`0.9.208` shipped four things this package asked for while it w
 | 0.9.206 | the **`"kama"` manifest key** — the compiler range a package needs | this package declares `>=0.9.227` |
 | 0.9.207 | **file-private names are keyed per file** | the four `knownAnswer` helpers in `tests/src/` |
 | 0.9.208 | the `-Wl,-dead_strip` warning per translation unit is gone from `--release` | confirmed: a consumer's release build is quiet |
+
+## DONE — 0.7.0: onto kama 0.9.1073 (the library source is unchanged)
+
+18. **The floor is `>=0.9.1073`** in all three manifests, and CI pins `v0.9.1073`. On Linux, 0.9.523's
+    generated header uses `sscanf` before glibc's `stdio.h` redirects it, so clang stops in libsodium's
+    headers ("cannot apply asm label to function after its first use"): CI's Linux leg had failed since
+    0.6.0. A minor bump, as in row 16, so a `^0.6.0` consumer on an older compiler stays on 0.6.0.
+19. **`tests/` and the example follow 0.9.1073's rules**: no statement after a `panic` (it refuses one as
+    unreachable), and `main` returns `uint8`. The README's sample builds and runs unchanged.
 
 ## DONE — 0.6.0: what the registry shows (the library source is unchanged)
 

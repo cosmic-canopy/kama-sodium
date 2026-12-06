@@ -17,7 +17,7 @@ fn DynamicArray<uint8> unhex(string text) {
     Result<DynamicArray<uint8>, DecodeError> r = hexDecode(text: text);
     return match (give r) {
         case Ok(value: b):  give b;
-        case Err(error: e): { panic(msg: "unhex: bad test vector"); return DynamicArray::<uint8>.withCapacity(capacity: 0); }
+        case Err(error: e): { panic(msg: "unhex: bad test vector"); }
     };
 }
 
@@ -35,7 +35,7 @@ fn bool isBadLength(Result<FixedArray<uint8>, SodiumError> r, isize expected, is
     };
 }
 
-fn int32 main() {
+fn uint8 main() {
     int32 failed = 0;
     failed = failed + secretboxTests();
     failed = failed + aeadTests();

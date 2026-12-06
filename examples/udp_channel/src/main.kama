@@ -39,7 +39,7 @@ type resource Sender {
             nonceBytes[i] = b;
             i = i + 1;
         }
-        Nonce nonce = match (Nonce.fromBytes(bytes: nonceBytes.view())) { case Ok(value: n): n; case Err(error: e): { panic(msg: "nonce"); return 0; } };
+        Nonce nonce = match (Nonce.fromBytes(bytes: nonceBytes.view())) { case Ok(value: n): n; case Err(error: e): { panic(msg: "nonce"); } };
         // Two windows into the same buffer: the body is WRITTEN, so it stays a `View` (`slice` on a
         // `View` is already the writable sub-range); the header is only READ as associated data, so it
         // is narrowed first — `view().slice(…)` is the read-only sub-range.
@@ -67,7 +67,7 @@ type resource Receiver {
         isize i = 0;
         while (i < 8) { seq = seq | (cast<uint64>(packet[i]) << cast<uint64>(i * 8)); nonceBytes[i] = packet[i]; i = i + 1; }
         if (seq < this.expected) { return Result::Err(error: SodiumError::Forged); }   // replay, or older than what we have
-        Nonce nonce = match (Nonce.fromBytes(bytes: nonceBytes.view())) { case Ok(value: n): n; case Err(error: e): { panic(msg: "nonce"); return Result::Err(error: SodiumError::Forged); } };
+        Nonce nonce = match (Nonce.fromBytes(bytes: nonceBytes.view())) { case Ok(value: n): n; case Err(error: e): { panic(msg: "nonce"); } };
         match (openInto(into: payload, ciphertext: packet.slice(from: HEADER, count: packet.length() - HEADER),
                         ad: packet.slice(from: 0, count: HEADER), nonce: nonce, key: this.key)) {
             case Ok(value: n):  { this.expected = seq + 1ui64; return Result::Ok(value: n); }
@@ -76,7 +76,7 @@ type resource Receiver {
     }
 }
 
-fn int32 main() {
+fn uint8 main() {
     // 1. Identities. The client holds the server's public key from before.
     KeyPair server = KeyPair.random();
     KeyPair client = KeyPair.random();

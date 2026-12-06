@@ -16,11 +16,11 @@ fn int32 knownAnswer() {
     DynamicArray<uint8> cb  = unhex(text: "f3ffc7703f9400e52a7dfb4b3d3305d98e993b9f48681273c29650ba32fc76ce48332ea7164d96a4476fb8c531a1186ac0dfc17c98dce87b4da7f011ec48c97271d2c20f9b928fe2270d6fb863d51738b48eeee314a7cc8ab932164548e526ae90224368517acfeabd6bb3732bc0e9da99832b61ca01b6de56244a9e88d5f9b37973f622a43d14a6599b1f654cb45a74e355a5");
     int32 f = 0;
     Result<Nonce, SodiumError> nr = Nonce.fromBytes(bytes: nb.view());
-    Nonce nonce = match (nr) { case Ok(value: n): n; case Err(error: e): { panic(msg: "vector nonce"); return 1; } };
+    Nonce nonce = match (nr) { case Ok(value: n): n; case Err(error: e): { panic(msg: "vector nonce"); } };
     Result<PublicKey, SodiumError> pr = PublicKey.fromBytes(bytes: bpk.view());
-    PublicKey bob = match (pr) { case Ok(value: k): k; case Err(error: e): { panic(msg: "vector pk"); return 1; } };
+    PublicKey bob = match (pr) { case Ok(value: k): k; case Err(error: e): { panic(msg: "vector pk"); } };
     Result<SecretKey, SodiumError> sr = SecretKey.fromBytes(bytes: ask.view());
-    SecretKey aliceSk = match (give sr) { case Ok(value: k): give k; case Err(error: e): { panic(msg: "vector sk"); return 1; } };
+    SecretKey aliceSk = match (give sr) { case Ok(value: k): give k; case Err(error: e): { panic(msg: "vector sk"); } };
     KeyPair alice = KeyPair.fromSecretKey(secretKey: give aliceSk);
     FixedArray<uint8> sealed = seal(message: mb.view(), nonce: nonce, to: bob, from: alice);
     f = f + check(ok: equalsConstantTime(a: sealed.view(), b: cb.view()), what: "box: known-answer ciphertext");

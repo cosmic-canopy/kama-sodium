@@ -5,6 +5,22 @@ and this package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.7.0] — unreleased
+
+Onto kama 0.9.1073. **The library is unchanged** — no file under `src/` or `csrc/` moved since 0.4.0 — so
+the minor bump is the raised floor alone, per this package's convention, and a consumer on `^0.6.0` stays
+on 0.6.0. Verified on kama 0.9.1073: natively on macOS and Linux, and on wasm.
+
+### Changed
+
+- **Minimum compiler is kama 0.9.1073**, the latest release. On Linux, kama 0.9.523 cannot compile this
+  package: its generated header uses `sscanf` before glibc's `stdio.h` redirects it, and clang stops in
+  libsodium's headers with "cannot apply asm label to function after its first use". 0.9.1073 builds it
+  and passes the tests on Linux and macOS.
+- **`tests/` and `examples/udp_channel` follow kama 0.9.1073's rules**: no statement after a `panic`,
+  which it refuses as unreachable, and `main` returns `uint8`. `tests/` and the example declare the same
+  floor, since they path-depend on the root.
+
 ## [0.6.0] — 2026-10-03
 
 What the registry shows about this package. **The library is unchanged** — no file under `src/` or `csrc/`

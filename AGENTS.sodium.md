@@ -7,11 +7,13 @@ to edit.
 
 **Read [docs/ROADMAP.md](docs/ROADMAP.md) first.** It is the order of work and what this repo is still
 waiting on from the compiler, and [KAMA_GAPS.md](KAMA_GAPS.md) for the compiler gaps it has hit.
-The package needs **kama ≥ 0.9.523**, declared as `"kama"` in the manifest — not for its source, which
-still builds on 0.9.227, but for the manifest itself: `publish.exclude` (0.9.453) and the registry's
-`description`, `repository` and `keywords` (0.9.523) are keys an older compiler refuses outright, and
-`kama publish` refuses a key newer than the floor. `tests/` and the example declare the same, since they
-path-depend on the root manifest.
+The package needs **kama ≥ 0.9.1073**, declared as `"kama"` in the manifest. Its source is unchanged since
+0.4.0, but on Linux kama 0.9.523 cannot compile it (its generated header uses `sscanf` before glibc's
+`stdio.h` redirects it), and the manifest needs 0.9.523 at least: `publish.exclude` (0.9.453) and the
+registry's `description`, `repository` and `keywords` (0.9.523) are keys an older compiler refuses
+outright, and `kama publish` refuses a key newer than the floor. `tests/` and the example declare the
+same, since they path-depend on the root manifest, and follow 0.9.1073's rules: no statement after a
+`panic`, and `main` returns `uint8`.
 
 What is true here and nowhere else, learned building it (the first external kama package):
 

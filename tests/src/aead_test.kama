@@ -14,9 +14,9 @@ fn int32 knownAnswer() {
     DynamicArray<uint8> cb = unhex(text: "f8ebea4875044066fc162a0604e171feecfb3d20425248563bcfd5a155dcc47bbda70b86e5ab9b55002bd1274c02db35321acd7af8b2e2d25015e136b7679458e9f43243bf719d639badb5feac03f80a19a96ef10cb1d15333a837b90946ba3854ee74da3f2585efc7e1e170e17e15e563e77601f4f85cafa8e5877614e143e68420");
     int32 f = 0;
     Result<Nonce, SodiumError> nr = Nonce.fromBytes(bytes: nb.view());
-    Nonce nonce = match (nr) { case Ok(value: n): n; case Err(error: e): { panic(msg: "vector nonce"); return 1; } };
+    Nonce nonce = match (nr) { case Ok(value: n): n; case Err(error: e): { panic(msg: "vector nonce"); } };
     Result<Key, SodiumError> kr = Key.fromBytes(bytes: kb.view());
-    Key key = match (give kr) { case Ok(value: k): give k; case Err(error: e): { panic(msg: "vector key"); return 1; } };
+    Key key = match (give kr) { case Ok(value: k): give k; case Err(error: e): { panic(msg: "vector key"); } };
     FixedArray<uint8> sealed = seal(message: mb.view(), ad: ad.view(), nonce: nonce, key: key);
     f = f + check(ok: equalsConstantTime(a: sealed.view(), b: cb.view()), what: "aead: known-answer ciphertext");
     match (open(ciphertext: cb.view(), ad: ad.view(), nonce: nonce, key: key)) {
