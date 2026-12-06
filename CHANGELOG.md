@@ -5,7 +5,7 @@ and this package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
-## [0.7.0] — unreleased
+## [0.7.0] — 2026-12-06
 
 Onto kama 0.9.1073. **The library is unchanged** — no file under `src/` or `csrc/` moved since 0.4.0 — so
 the minor bump is the raised floor alone, per this package's convention, and a consumer on `^0.6.0` stays

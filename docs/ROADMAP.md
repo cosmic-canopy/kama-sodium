@@ -165,10 +165,8 @@ generalises still belongs upstream, in language a package that is not a libsodiu
   `test/default` — never one typed from memory.
 - `tools/vendor-libsodium.sh` to the next libsodium stable when it exists (bump `VERSION`/`SHA256`,
   run it; it owns `third_party/` and the `csources` block).
-- **See `.github/workflows/ci.yml` go green.** Both of its prerequisites exist now — this repo has a
-  GitHub remote, and kama is a public release the installer resolves — and its pin names one
-  (`v0.9.523`). Until 2026-09-26 it pinned `v0.9.208`, which was never released, so no run before then can
-  have passed. It is the template the next kama package copies. A `windows-x64` release exists too; this
+- **A Windows leg in CI.** `.github/workflows/ci.yml` is green on Linux x64 and macOS arm64 with
+  `v0.9.1073` (0.7.0; it was red on Linux from 0.6.0, row 18). A `windows-x64` release exists too; this
   package has not been built on Windows, so the matrix does not claim it.
 - **`tools/test-wasm.sh` on the public release.** Its default `KAMA` is still the peer dev build
   (`/host/kama/out/Linux-aarch64/kama`); its own header says the honest default, once kama is public,
