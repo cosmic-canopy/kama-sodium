@@ -5,6 +5,22 @@ and this package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-10
+
+The example and the README on kama 0.9.1111. **The library is unchanged**, and so is the floor,
+`>=0.9.1073`: a patch release. Verified on kama 0.9.1073 and 0.9.1111, natively on macOS, and on wasm
+with 0.9.1111.
+
+### Fixed
+
+- **`examples/udp_channel` builds on kama 0.9.1098 and later.** Since 0.9.1098, kama refuses a call that is
+  handed two windows into one buffer when one of them is written, unless they come from a split
+  (`splitAt`), which never overlaps. The example sealed the body of `packet` into itself with its header
+  as associated data, two `slice`s of the same buffer, so it now splits `packet` at the header. It builds
+  the same way on 0.9.1073, where `splitAt` already exists.
+- **The README says how**: a header and a body in one buffer go to `sealInto` as the halves of
+  `splitAt`.
+
 ## [0.7.0] — 2026-12-06
 
 Onto kama 0.9.1073. **The library is unchanged** — no file under `src/` or `csrc/` moved since 0.4.0 — so

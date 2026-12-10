@@ -52,7 +52,9 @@ associated data — `examples/udp_channel/` is that shape end to end.
   (libsodium reports altered / wrong key / wrong nonce as one outcome, and so does this). An `into`
   buffer of the wrong size panics, exactly like an index out of range.
 - **Two forms per operation.** `sealInto(into:, …)` writes a caller's buffer and allocates nothing —
-  the per-packet form — and `seal(…)` allocates a `FixedArray<uint8>` on top of it.
+  the per-packet form — and `seal(…)` allocates a `FixedArray<uint8>` on top of it. When the header and
+  the body share one packet buffer, split it with `splitAt` and pass the halves: kama (0.9.1098 on)
+  refuses two `slice`s of one buffer in a call that writes one of them.
 - **Bytes in are `ConstView<uint8>`; bytes out are `View<uint8>`.** A message, a ciphertext, associated
   data and anything going through `fromBytes` are read-only windows. Only a genuine destination — an
   `into` buffer, an `exportTo` target — is writable, and a caller mints one with `viewMut()`. The

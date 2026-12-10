@@ -5,13 +5,14 @@
 `out/<os>-<arch>/kama`, and `tools/test.sh` takes it as `KAMA=<path>`. Check `kama --version` before
 assuming any row below — every row names the compiler version it needs.
 
-## Where this is (2026-12-06)
+## Where this is (2026-12-10)
 
-`0.7.0` is **on the official registry** (`registry.kama-lang.org` — a consumer writes
+`0.7.1` is **on the official registry** (`registry.kama-lang.org` — a consumer writes
 `"@kama/sodium": { "version": "^0.7.0" }` and nothing else). The library is the same as `0.5.0`; its
-source has not changed since 0.4.0. The declared floor is `>=0.9.1073`, the latest release: on Linux
-0.9.523 cannot compile the package, and the tests and the example follow 0.9.1073's rules (rows 18, 19).
-Built and tested on kama **0.9.1073**, natively on macOS and Linux and on wasm, and published with it.
+source has not changed since 0.4.0. The declared floor is `>=0.9.1073`: on Linux 0.9.523 cannot compile
+the package, and the tests and the example follow 0.9.1073's rules (rows 18, 19) and 0.9.1111's (row 20).
+Built and tested on kama **0.9.1073**, natively on macOS and Linux and on wasm, and on **0.9.1111**, the
+latest release, natively on macOS and on wasm; published with 0.9.1111.
 Six modules, libsodium 1.0.20 vendored, every primitive proven against libsodium's own vectors.
 
 **Nothing is blocked, and no gap is open.** Every gap this package filed has been fixed upstream — the
@@ -29,6 +30,12 @@ kama `0.9.204`…`0.9.208` shipped four things this package asked for while it w
 | 0.9.206 | the **`"kama"` manifest key** — the compiler range a package needs | this package declares `>=0.9.227` |
 | 0.9.207 | **file-private names are keyed per file** | the four `knownAnswer` helpers in `tests/src/` |
 | 0.9.208 | the `-Wl,-dead_strip` warning per translation unit is gone from `--release` | confirmed: a consumer's release build is quiet |
+
+## DONE — 0.7.1: the example on kama 0.9.1111 (the library and the floor are unchanged)
+
+20. **`examples/udp_channel` splits `packet` with `splitAt`.** From 0.9.1098, kama refuses a call that is
+    handed two `slice`s of one buffer when one is written; the halves of a split never overlap, so it
+    takes them. `splitAt` is in 0.9.1073 too, so the floor stays and this is a patch.
 
 ## DONE — 0.7.0: onto kama 0.9.1073 (the library source is unchanged)
 

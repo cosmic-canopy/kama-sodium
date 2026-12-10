@@ -40,11 +40,14 @@ type resource Sender {
             i = i + 1;
         }
         Nonce nonce = match (Nonce.fromBytes(bytes: nonceBytes.view())) { case Ok(value: n): n; case Err(error: e): { panic(msg: "nonce"); } };
-        // Two windows into the same buffer: the body is WRITTEN, so it stays a `View` (`slice` on a
-        // `View` is already the writable sub-range); the header is only READ as associated data, so it
-        // is narrowed first — `view().slice(…)` is the read-only sub-range.
-        isize n = sealInto(into: packet.slice(from: HEADER, count: packet.length() - HEADER), message: payload,
-                           ad: packet.view().slice(from: 0, count: HEADER), nonce: nonce, key: this.key);
+        // Two windows into the same buffer, so the buffer is SPLIT: `splitAt` answers two halves that
+        // never overlap, and only such halves may go to one call when one of them is written (kama
+        // refuses two `slice`s of one buffer there). The body is WRITTEN, so it stays a `View`; the
+        // header is only READ as associated data, so it is narrowed to a `ConstView` with `view()`.
+        isize n = match (packet.splitAt(index: HEADER)) {
+            case Halves(before: header, after: body):
+                sealInto(into: body, message: payload, ad: header.view(), nonce: nonce, key: this.key);
+        };
         this.next = this.next + 1ui64;
         return HEADER + n;
     }
